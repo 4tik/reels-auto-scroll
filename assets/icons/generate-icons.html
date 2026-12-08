@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate toolbar icons</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; color: #111827; }
+    a { display: inline-block; margin: 6px 10px 6px 0; }
+    canvas { border: 1px solid #e5e7eb; border-radius: 8px; margin: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Toolbar icon generator</h1>
+  <p>Open this file in Chrome, click each link to download the PNGs, and save them in this folder as
+     <code>icon16.png</code>, <code>icon32.png</code>, <code>icon48.png</code>, <code>icon128.png</code>.
+     Then add the optional <code>icons</code> blocks described in the README.</p>
+  <div id="out"></div>
+  <script>
+    const sizes = [16, 32, 48, 128];
+    const img = new Image();
+    img.onload = () => {
+      for (const size of sizes) {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        c.getContext('2d').drawImage(img, 0, 0, size, size);
+        document.getElementById('out').append(c);
+        const a = document.createElement('a');
+        a.textContent = 'icon' + size + '.png';
+        a.download = 'icon' + size + '.png';
+        a.href = c.toDataURL('image/png');
+        document.getElementById('out').append(document.createElement('br'), a);
+      }
+    };
+    img.src = 'logo.svg';
+  </script>
+</body>
+</html>

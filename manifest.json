@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Reels Auto Scroll",
+  "short_name": "Reels Scroll",
+  "version": "2.0.0",
+  "description": "Auto-scrolls Reels, Shorts, TikTok, and Spotlight videos when they finish. Manage all social media platforms from one clean popup.",
+  "minimum_chrome_version": "105",
+  "permissions": ["storage", "scripting", "tabs"],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*",
+    "https://m.facebook.com/*",
+    "https://facebook.com/*",
+    "https://www.instagram.com/*",
+    "https://instagram.com/*",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://youtube.com/*",
+    "https://www.tiktok.com/*",
+    "https://m.tiktok.com/*",
+    "https://tiktok.com/*",
+    "https://www.snapchat.com/*",
+    "https://web.snapchat.com/*",
+    "https://snapchat.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://m.facebook.com/*",
+        "https://facebook.com/*",
+        "https://www.instagram.com/*",
+        "https://instagram.com/*",
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://youtube.com/*",
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*",
+        "https://tiktok.com/*",
+        "https://www.snapchat.com/*",
+        "https://web.snapchat.com/*",
+        "https://snapchat.com/*"
+      ],
+      "js": ["shared.js", "platforms.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Reels Auto Scroll",
+    "default_popup": "popup/popup.html"
+  },
+  "commands": {
+    "toggle-auto-scroll": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Enable / disable auto-scroll"
+    },
+    "next-reel": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Move to the next Reel"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reels Auto Scroll</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="../assets/icons/logo.svg" alt="" width="30" height="30">
+        <div class="brand-text">
+          <h1>Reels Auto Scroll</h1>
+          <p id="brandSub">All social platforms</p>
+        </div>
+      </div>
+      <span id="statusPill" class="pill pill--paused" role="status" aria-live="polite">
+        <span class="dot"></span>
+        <span id="statusPillText">Paused</span>
+      </span>
+    </header>
+
+    <section id="contextBar" class="context" aria-label="Current tab status">
+      <div id="contextMain" class="context-main">
+        <span id="contextIcon" class="context-icon" aria-hidden="true"></span>
+        <span id="contextText" class="context-text">Checking tab…</span>
+      </div>
+      <div id="contextActions" class="context-actions"></div>
+    </section>
+
+    <section class="card" aria-label="Controls">
+      <div class="row">
+        <div class="row-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 3v6"/>
+            <path d="M5.6 5.6a6.5 6.5 0 1 0 8.8 0"/>
+          </svg>
+        </div>
+        <div class="row-text">
+          <label for="enabledToggle">Auto-scroll</label>
+          <small>Advance when current video ends</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabledToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.5 2.5L4.5 11h5.5l-1.5 6.5L15.5 9H10l1.5-6.5z"/>
+          </svg>
+        </div>
+        <div class="row-text">
+          <label for="autoStartToggle">Auto Start</label>
+          <small>Enable automatically on Reels</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoStartToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row row--stack">
+        <div class="row-head">
+          <div class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="7"/>
+              <path d="M10 6.5V10l2.5 1.5"/>
+            </svg>
+          </div>
+          <div class="row-text">
+            <span class="row-title">Delay before next</span>
+            <small id="delaySummary">Instant</small>
+          </div>
+        </div>
+        <div id="delayGroup" class="segmented" role="radiogroup" aria-label="Delay before next video"></div>
+        <div id="customWrap" class="custom" hidden>
+          <label for="customDelay">Custom delay</label>
+          <div class="custom-input-wrap">
+            <input id="customDelay" class="input" type="number" min="0" max="300" step="0.5" inputmode="decimal" aria-label="Custom delay in seconds">
+            <span>sec</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Platforms">
+      <div class="card-header">
+        <span class="card-title">Platforms</span>
+        <div class="card-meta">
+          <span id="platformSummary" class="meta-count">5 / 5 on</span>
+          <button id="enableAllBtn" class="text-btn" type="button" hidden>Enable all</button>
+        </div>
+      </div>
+      <ul id="platformList" class="platform-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <div class="session">
+        <span class="session-count">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="12" rx="2.5"/>
+            <path d="M8.5 7.5l4 2.5-4 2.5v-5z" fill="currentColor" stroke="none"/>
+          </svg>
+          <strong id="countValue">0</strong> viewed
+        </span>
+        <button id="resetBtn" class="chip-btn" type="button" title="Reset session counter">Reset</button>
+      </div>
+      <div class="meta-right">
+        <span class="shortcuts" title="Keyboard shortcuts">
+          <kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd> · <kbd>N</kbd>
+        </span>
+        <span id="version" class="version">v2.0.0</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
